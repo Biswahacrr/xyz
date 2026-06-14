@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COCKRODAIL PRO INJECTOR</title>
+    <style>
+        /* --- FUTURISTIC GAMING HUD STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #0a1128 0%, #020617 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+
+        /* --- BACKGROUND NEON GLOWS --- */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: #00f2ff;
+            filter: blur(140px);
+            opacity: 0.15;
+            top: 10%;
+            left: 5%;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: #00ffaa;
+            filter: blur(140px);
+            opacity: 0.1;
+            bottom: 10%;
+            right: 5%;
+            pointer-events: none;
+        }
+
+        /* --- HEADER HUD LAYOUT --- */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 360px;
+            z-index: 10;
+        }
+
+        .main-title {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #00f2ff;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.6);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dev-info {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- PREMIUM GLASSMORPHISM PANEL --- */
+        .panel-card {
+            background: rgba(7, 11, 25, 0.88);
+            border: 2px solid #00f2ff;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.25), inset 0 0 15px rgba(0, 242, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 340px;
+            padding: 22px;
+            display: none;
+            opacity: 0;
+            transform: scale(0.93);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 5;
+        }
+
+        .panel-card.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- INPUT FIELDS SYSTEM --- */
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #00f2ff;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: #00f2ff;
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        /* --- HIGH-END UI BUTTONS --- */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-bottom: 12px;
+        }
+
+        .btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #0055ff, #00f2ff);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(0, 242, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(0, 242, 255, 0.4);
+            color: #00f2ff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 242, 255, 0.08);
+            border-color: #00f2ff;
+        }
+
+        .btn-danger {
+            background: linear-gradient(90deg, #ff3333, #ff5555);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(255, 51, 51, 0.3);
+        }
+
+        /* --- DISPLAY LAYOUT DATA ROW --- */
+        .hud-row {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(0, 242, 255, 0.15);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hud-label {
+            font-size: 10px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hud-value {
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffffff;
+            word-break: break-all;
+            padding-right: 10px;
+            flex: 1;
+            text-align: right;
+        }
+
+        .btn-copy {
+            background: #1e293b;
+            border: 1px solid rgba(0, 242, 255, 0.4);
+            color: #00f2ff;
+            font-size: 9px;
+            padding: 5px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn-copy:hover {
+            background: #00f2ff;
+            color: #000000;
+        }
+
+        .status-active {
+            color: #00ffaa !important;
+            text-shadow: 0 0 8px rgba(0, 255, 170, 0.4);
+        }
+
+        .status-expired {
+            color: #ff3366 !important;
+            text-shadow: 0 0 8px rgba(255, 51, 102, 0.4);
+        }
+
+        .countdown-box {
+            color: #ffaa00 !important;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        /* --- FLOATING INJECTOR MOD MENU STRUCTURE --- */
+        .menu-switch-group {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 14px;
+        }
+
+        .switch-title {
+            font-size: 11px;
+            color: #00f2ff;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 4px 6px 8px 6px;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.15);
+            margin-bottom: 6px;
+        }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 6px;
+        }
+
+        .switch-label {
+            font-size: 13px;
+            color: #ffffff;
+        }
+
+        /* Responsive Custom Switches */
+        .toggle-container {
+            position: relative;
+            display: inline-block;
+            width: 38px;
+            height: 20px;
+        }
+
+        .toggle-container input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #334155;
+            transition: .3s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #0055ff;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(18px);
+            background-color: #00f2ff;
+        }
+
+        /* --- TOAST PANEL SYSTEM --- */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: calc(100% - 40px);
+            max-width: 300px;
+        }
+
+        .toast {
+            background: rgba(15, 23, 42, 0.95);
+            border-left: 4px solid #00f2ff;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: toastIn 0.3s forwards;
+        }
+
+        @keyframes toastIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="main-title">COCKRODAIL PRO INJECTOR</div>
+        <div class="dev-info">Developer: Biswajit Rabha</div>
+        <div class="dev-info">© 2026 Copyright By Biswajit Rabha</div>
+    </header>
+
+    <div id="login-card" class="panel-card active">
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" id="login-user" placeholder="Enter generated username" autocomplete="off">
+        </div>
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="login-pass" placeholder="Enter secure key password">
+        </div>
+        <div class="input-group">
+            <label>Key ID</label>
+            <input type="text" id="login-keyid" placeholder="Enter unique key ID" autocomplete="off">
+        </div>
+        
+        <button class="btn btn-primary" onclick="processLogin()">LOGIN</button>
+        <button class="btn btn-secondary" onclick="switchScreen('generator-card')">GENERATE USERNAME & PASSWORD</button>
+    </div>
+
+    <div id="generator-card" class="panel-card">
+        <div style="font-size: 14px; font-weight: bold; color: #00f2ff; margin-bottom: 20px; text-transform: uppercase; text-align: center; letter-spacing: 1px;">
+            KEY GENERATOR
+        </div>
+
+        <div id="generation-controls">
+            <div style="font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 15px; line-height: 1.5;">
+                Click below to auto-generate a random time secure key.
+            </div>
+            <button class="btn btn-primary" onclick="generateNewKey()">GENERATE NOW</button>
+        </div>
+
+        <div id="key-display-hud" style="margin-top: 5px; display: none;">
+            <div class="hud-row">
+                <span class="hud-label">Username</span>
+                <span class="hud-value" id="hud-username">------</span>
+                <button class="btn-copy" onclick="copyData('hud-username')">Copy</button>
+            </div>
+            <div class="hud-row">
+                <span class="hud-label">Password</span>
+                <span class="hud-value" id="hud-password">------</span>
+                <button class="btn-copy" onclick="copyData('hud-password')">Copy</button>
+            </div>
+            <div class="hud-row">
+                <span class="hud-label">Key ID</span>
+                <span class="hud-value" id="hud-keyid">------</span>
+                <button class="btn-copy" onclick="copyData('hud-keyid')">Copy</button>
+            </div>
+            <div class="hud-row">
+                <span class="hud-label">Status</span>
+                <span class="hud-value status-active" id="hud-status">ACTIVE</span>
+            </div>
+            <div class="hud-row">
+                <span class="hud-label">Expire Time</span>
+                <span class="hud-value countdown-box" id="hud-timer">00:00</span>
+            </div>
+        </div>
+
+        <button class="btn btn-secondary" style="margin-top:12px;" onclick="switchScreen('login-card')">HOME PAGE</button>
+    </div>
+
+    <div id="menu-card" class="panel-card">
+        <div style="font-size: 14px; font-weight: bold; color: #00ffaa; margin-bottom: 15px; text-transform: uppercase; text-align: center; letter-spacing: 1px;">
+            Floating Injector Menu
+        </div>
+
+        <div class="menu-switch-group">
+            <div class="switch-title">Aimbot Menu</div>
+            <div class="switch-row">
+                <span class="switch-label">Auto Aimbot Lock</span>
+                <label class="toggle-container">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="switch-row">
+                <span class="switch-label">Aim Lock Head</span>
+                <label class="toggle-container">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="menu-switch-group">
+            <div class="switch-title">Visual ESP Options</div>
+            <div class="switch-row">
+                <span class="switch-label">ESP 3D Box Outline</span>
+                <label class="toggle-container">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="switch-row">
+                <span class="switch-label">ESP Antenna Line</span>
+                <label class="toggle-container">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <button class="btn btn-danger" onclick="logoutSession()">LOGOUT INJECTOR</button>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script
